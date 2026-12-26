@@ -1,81 +1,241 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OtoLink AI Director - Firebase Diagnostic</title>
-<style>
-:root{--orange:#f97316;--ink:#172033;--muted:#64748b;--line:#e2e8f0}*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:var(--ink);font:15px system-ui,Arial,sans-serif}.top{background:#ea580c;color:white;padding:18px 22px}.wrap{max-width:1000px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 24px #0f172a0a;margin-bottom:16px}.login{max-width:440px;margin:50px auto}h1,h2{margin:0 0 8px}p{color:var(--muted);line-height:1.5}label{display:block;font-weight:650;font-size:13px;margin:12px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:white}button,.btn{border:0;border-radius:9px;padding:12px 16px;background:var(--orange);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}button:disabled{opacity:.5;cursor:wait}.muted{color:var(--muted);font-size:13px}.error{color:#b91c1c}.success{color:#15803d}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.metric{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:16px}.hidden{display:none!important}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.agent{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}.draft{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0;white-space:pre-wrap}.draft pre{white-space:pre-wrap;font:inherit}.status{font-size:12px;background:#fef3c7;color:#92400e;border-radius:99px;padding:5px 9px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>OtoLink AI Director</title>
+  <style>
+    :root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#293950;--text:#edf3fb;--muted:#9fb0c5;--gold:#f4bd50;--green:#42c994;--red:#ff7777}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101b2b);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    .wrap{max-width:1100px;margin:auto;padding:24px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#f6cf76,#b77b20);display:grid;place-items:center;color:#172033;font-weight:900;font-size:20px}
+    h1{font-size:clamp(22px,4vw,30px);margin:0}.sub{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:12px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:rgba(18,29,46,.96);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 32px #0002}
+    .wide{grid-column:1/-1}h2{font-size:17px;margin:0 0 14px}label{display:block;color:#c5d1df;font-size:13px;margin:13px 0 6px}
+    input,select,textarea{width:100%;background:#0b1524;color:var(--text);border:1px solid #34465f;border-radius:10px;padding:12px;font:inherit;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:130px;resize:vertical}
+    button{border:0;border-radius:10px;padding:11px 16px;font:600 14px inherit;cursor:pointer;background:var(--gold);color:#172033}
+    button.secondary{background:#26364d;color:var(--text);border:1px solid #3a4c64}button.danger{background:#522d39;color:#ffd9df}
+    button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+    .notice{padding:11px 13px;border-radius:10px;background:#0b1524;border:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:12px;white-space:pre-wrap}
+    .status{font-size:13px;margin-top:10px;color:var(--muted)}.status.ok{color:var(--green)}.status.err{color:var(--red)}
+    .agents{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.agent{padding:12px 10px;border-radius:12px;border:1px solid var(--line);background:#0d1828;text-align:left;color:var(--text)}
+    .agent.active{border-color:var(--gold);background:#2a261c}.agent strong{display:block;font-size:13px}.agent small{color:var(--muted);font-size:11px}
+    .draft{border:1px solid var(--line);background:#0d1828;border-radius:12px;padding:14px;margin-top:10px}.drafthead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}.draft pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 system-ui;color:#e7edf6;margin:12px 0 0}
+    .hidden{display:none!important}.foot{text-align:center;color:#7f91a8;font-size:12px;margin-top:24px}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.agents{grid-template-columns:repeat(2,1fr)}.wrap{padding:16px 12px 32px}}
+  </style>
 </head>
 <body>
-<header class="top"><div class="row" style="max-width:1000px;margin:auto"><div><strong style="font-size:21px">OtoLink AI Director</strong><div style="font-size:12px;opacity:.85">Pusat kendali agent • kewenangan draft</div></div><a class="btn" style="background:#fff;color:#c2410c" href="https://www.otolink.id" target="_blank" rel="noopener">Website OtoLink ↗</a></div></header>
-<main class="wrap">
-<section class="card" style="max-width:760px;margin:20px auto 0"><strong>Catatan pemasangan</strong><p class="muted">Jalankan dari GitHub Pages atau localhost (http://localhost), bukan dengan membuka file langsung melalui alamat file://. Tambahkan domain hosting ke Authentication &gt; Settings &gt; Authorized domains.</p></section>
-<section id="loginPanel" class="card login"><h1>Login AI Director</h1><p>Gunakan akun Firebase khusus project agent-ai-otolink.</p><label>Email</label><input id="email" type="email" autocomplete="username" value="irsukin@gmail.com"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password Firebase AI"><button id="loginBtn" style="width:100%;margin-top:18px">Masuk</button><p id="loginMsg" class="error" role="alert"></p><p class="muted">Project: agent-ai-otolink. Jika login gagal, pesan di bawah akan membantu membedakan API Key, domain resmi, provider login, dan kredensial. Jangan mengubah password untuk memperbaiki API Key.</p></section>
-<section id="dashboard" class="hidden">
-<div class="row" style="margin-bottom:16px"><div><h1>Dashboard Direksi</h1><div class="muted" id="userLabel"></div></div><button id="logoutBtn" style="background:#334155">Keluar</button></div>
-<div class="grid"><div class="metric"><div class="muted">Agent tersedia</div><strong style="font-size:27px">7</strong></div><div class="metric"><div class="muted">Mode kerja</div><strong>Hybrid / Draft</strong></div><div class="metric"><div class="muted">Tindakan produksi</div><strong>Nonaktif</strong></div></div>
-<div class="card"><h2>Tim agent OtoLink</h2><div class="grid" id="agents"></div></div>
-<div class="card"><h2>Instruksi untuk AI Director</h2><p>Mode ini menyiapkan antarmuka login Firebase. Pengiriman tugas membutuhkan URL backend Cloud Functions yang sudah dideploy.</p><label>URL backend</label><input id="apiBase" placeholder="https://asia-southeast1-agent-ai-otolink.cloudfunctions.net/otolinkAiApi"><label>Agent</label><select id="agent"><option>AI Director</option><option>Finance</option><option>Marketing</option><option>Operations</option><option>Partnership</option><option>Technology</option><option>Risk & Audit</option></select><label>Instruksi</label><textarea id="prompt" rows="4" placeholder="Contoh: Susun rencana peluncuran OtoLink 90 hari dengan anggaran hemat..."></textarea><button id="sendBtn" style="margin-top:12px">Kirim tugas / buat draft</button><p id="taskMsg" class="muted"></p></div>
-<div class="card"><h2>Batas kewenangan</h2><p>AI hanya boleh menganalisis dan membuat draft. Persetujuan di dashboard tidak otomatis melakukan pembayaran, mengubah saldo, menghapus akun, atau menerbitkan perubahan website. Integrasi data produksi belum diaktifkan.</p></div>
-</section>
-</main>
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">OL</div><div><h1>OtoLink AI Director</h1><div class="sub">Pusat koordinasi 7 fungsi · Hybrid AI · Draft only</div></div></div>
+    <div class="pill">PT Kalimaya Surya Alam</div>
+  </header>
 
-// Firebase Web App configuration supplied by the OtoLink owner.
-const firebaseConfig = {
-  apiKey: "AIzaSyDZmcqfIZ3VFIgoc1hsDXMTnNpVVfe5qc4",
-  authDomain: "agent-ai-otolink.firebaseapp.com",
-  projectId: "agent-ai-otolink",
-  storageBucket: "agent-ai-otolink.firebasestorage.app",
-  messagingSenderId: "199272812498",
-  appId: "1:199272812498:web:43a2270c899a89a5fa420b",
-  measurementId: "G-JZRV3HTSN7"
-};
-const firebaseApp = initializeApp(firebaseConfig);
-const auth = getAuth(firebaseApp);
-const $ = id => document.getElementById(id);
-const agentNames = ['AI Director','Finance','Marketing','Operations','Partnership','Technology','Risk & Audit'];
-$('agents').innerHTML = agentNames.map(n=>`<div class="agent">✦ ${n}</div>`).join('');
-$('loginBtn').addEventListener('click', async()=>{
-  $('loginMsg').textContent=''; $('loginBtn').disabled=true;
-  try { await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value); }
-  catch(e) {
-    const code=e.code || 'auth/error';
-    const advice={
-      'auth/api-key-not-valid':'API KEY DITOLAK. Nilai pada HTML sudah sesuai konfigurasi yang diberikan, jadi periksa di Firebase Console > Project settings > General apakah Web API Key masih aktif. Periksa juga Google APIs > Credentials/API restrictions bila key dibatasi.',
-      'auth/unauthorized-domain':'DOMAIN BELUM DIIZINKAN. Firebase Console > Authentication > Settings > Authorized domains, tambahkan domain GitHub Pages (contoh: nama-akun.github.io) atau domain hosting dashboard.',
-      'auth/operation-not-allowed':'METODE LOGIN BELUM AKTIF. Firebase Console > Authentication > Sign-in method > Email/Password > Enable.',
-      'auth/invalid-credential':'EMAIL/PASSWORD TIDAK COCOK atau kredensial tidak valid. Pastikan akun ada di project agent-ai-otolink.',
-      'auth/network-request-failed':'Koneksi jaringan gagal. Periksa internet, ekstensi pemblokir, dan coba lagi.'
-    };
-    $('loginMsg').textContent = `Firebase: ${code} — ${advice[code] || e.message || 'Login gagal.'}`;
+  <section class="panel" id="loginPanel">
+    <h2>Login Administrator</h2>
+    <div class="sub">Gunakan akun Firebase yang memiliki custom claim <b>administrator: true</b>.</div>
+    <label for="email">Email administrator</label><input id="email" type="email" autocomplete="username" placeholder="Email">
+    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+    <div class="actions"><button id="loginBtn">Login</button></div>
+    <div id="loginStatus" class="status"></div>
+  </section>
+
+  <main id="app" class="hidden">
+    <div class="grid" style="margin-top:16px">
+      <section class="panel wide">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+          <div><h2>Dashboard AI Director</h2><div class="sub" id="who">Administrator</div></div>
+          <button class="secondary" id="logoutBtn">Keluar</button>
+        </div>
+        <div class="notice">Mode aman: AI hanya menyusun analisis dan draft. Tidak melakukan pembayaran, mengubah saldo, menghapus akun, mengubah izin, atau menerbitkan website. Semua tindakan operasional tetap memerlukan persetujuan pemilik.</div>
+      </section>
+
+      <section class="panel wide">
+        <h2>Pilih Agen</h2>
+        <div class="agents" id="agents"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Instruksi untuk AI</h2>
+        <label for="apiBase">URL backend Cloudflare Worker</label>
+        <input id="apiBase" type="url" value="https://otolink-ai-director.irsukin.workers.dev" readonly>
+        <div class="sub">Alamat backend sudah diatur. Sistem akan memanggil endpoint /dispatch secara otomatis.</div>
+        <label for="prompt">Instruksi / pertanyaan</label>
+        <textarea id="prompt" placeholder="Contoh: Analisis prioritas OtoLink minggu ini berdasarkan risiko, arus kas, dan pertumbuhan mitra."></textarea>
+        <div class="actions"><button id="sendBtn">Kirim ke Agen AI</button><button class="secondary" id="clearBtn">Bersihkan</button></div>
+        <div id="sendStatus" class="status"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Hasil Analisis</h2>
+        <div class="sub">Jawaban dari backend akan tampil di sini dan disimpan sebagai draft ke Firestore.</div>
+        <div id="result" class="notice">Belum ada hasil.</div>
+      </section>
+
+      <section class="panel wide">
+        <h2>Riwayat Draft AI</h2>
+        <div class="sub">Draft tersimpan di koleksi Firestore <b>aiDirectorDrafts</b>. Draft tidak otomatis menjadi tindakan produksi.</div>
+        <div id="drafts"><div class="notice">Memuat draft…</div></div>
+      </section>
+    </div>
+  </main>
+  <div class="foot">OtoLink AI Director · Sistem pendukung keputusan internal</div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import { getFirestore, collection, addDoc, query, orderBy, limit, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDZmcqfIZ3VFIgoc1hsDXMTnNpVVfe5qc4",
+    authDomain: "agent-ai-otolink.firebaseapp.com",
+    projectId: "agent-ai-otolink",
+    storageBucket: "agent-ai-otolink.firebasestorage.app",
+    messagingSenderId: "199272812498",
+    appId: "1:199272812498:web:43a2270c899a89a5fa420b",
+    measurementId: "G-JZRV3HTSN7"
+  };
+
+  const appFirebase = initializeApp(firebaseConfig);
+  const auth = getAuth(appFirebase);
+  const db = getFirestore(appFirebase);
+
+  const agents = [
+    ["AI Director","Koordinasi strategi, prioritas, risiko, KPI"],
+    ["Finance","Arus kas, komisi 5%, biaya, proyeksi"],
+    ["Marketing","Akuisisi pelanggan, promosi, konversi"],
+    ["Operations","Proses sewa, layanan, mutu operasional"],
+    ["Partnership","Mitra kendaraan, retensi, kualitas mitra"],
+    ["Technology","Website, aplikasi, keamanan, integrasi"],
+    ["Risk & Audit","Kepatuhan, fraud, kontrol, audit"]
+  ];
+  let selectedAgent = "AI Director";
+  let currentUser = null;
+  const $ = id => document.getElementById(id);
+  const safeText = value => String(value ?? "");
+
+  function setStatus(id, message, type="") {
+    const el = $(id); el.textContent = message; el.className = "status " + type;
   }
-  finally { $('loginBtn').disabled=false; }
-});
-onAuthStateChanged(auth,async user=>{
-  if(user){
+  function renderAgents() {
+    $("agents").innerHTML = "";
+    agents.forEach(([name,desc]) => {
+      const b = document.createElement("button");
+      b.className = "agent" + (name === selectedAgent ? " active" : "");
+      const strong = document.createElement("strong"); strong.textContent = name;
+      const small = document.createElement("small"); small.textContent = desc;
+      b.append(strong,small);
+      b.addEventListener("click", () => { selectedAgent = name; renderAgents(); });
+      $("agents").appendChild(b);
+    });
+  }
+  renderAgents();
+
+  $("loginBtn").addEventListener("click", async () => {
+    setStatus("loginStatus","Sedang login…");
+    $("loginBtn").disabled = true;
     try {
-      const tokenResult=await user.getIdTokenResult(true);
-      if(tokenResult.claims.administrator !== true){
-        $('loginMsg').textContent='Login Firebase berhasil, tetapi akses dashboard ditolak: Custom Claim administrator: true belum terbaca. Logout lalu pastikan claim dipasang melalui Admin SDK.';
-        await signOut(auth); return;
+      await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+    } catch (e) {
+      setStatus("loginStatus", "Login gagal: " + (e.message || e), "err");
+    } finally { $("loginBtn").disabled = false; }
+  });
+
+  onAuthStateChanged(auth, async user => {
+    currentUser = user;
+    if (!user) {
+      $("loginPanel").classList.remove("hidden");
+      $("app").classList.add("hidden");
+      return;
+    }
+    try {
+      const tokenResult = await user.getIdTokenResult(true);
+      if (tokenResult.claims.administrator !== true) {
+        await signOut(auth);
+        setStatus("loginStatus","Akun ini belum memiliki hak administrator (administrator: true).","err");
+        return;
       }
-    } catch(err) { $('loginMsg').textContent='Tidak dapat memeriksa hak administrator: '+(err.message||err); await signOut(auth); return; }
-    $('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('userLabel').textContent=`Administrator: ${user.email||user.uid}`;
+      $("loginPanel").classList.add("hidden");
+      $("app").classList.remove("hidden");
+      $("who").textContent = user.email + " · Administrator terverifikasi";
+      await loadDrafts();
+    } catch (e) {
+      await signOut(auth);
+      setStatus("loginStatus","Verifikasi administrator gagal: " + (e.message || e),"err");
+    }
+  });
+
+  $("logoutBtn").addEventListener("click", () => signOut(auth));
+  $("clearBtn").addEventListener("click", () => { $("prompt").value = ""; $("result").textContent = "Belum ada hasil."; setStatus("sendStatus",""); });
+
+  $("sendBtn").addEventListener("click", async () => {
+    const prompt = $("prompt").value.trim();
+    if (!prompt) { setStatus("sendStatus","Isi instruksi terlebih dahulu.","err"); return; }
+    if (!currentUser) { setStatus("sendStatus","Silakan login kembali.","err"); return; }
+    const base = $("apiBase").value.trim().replace(/\/+$/,"");
+    $("sendBtn").disabled = true;
+    setStatus("sendStatus","Menghubungi backend AI Director…");
+    $("result").textContent = "Memproses permintaan…";
+    try {
+      const token = await currentUser.getIdToken(true);
+      const response = await fetch(base + "/dispatch", {
+        method: "POST",
+        headers: { "Content-Type":"application/json", "Authorization":"Bearer " + token },
+        body: JSON.stringify({ agent: selectedAgent, prompt })
+      });
+      const raw = await response.text();
+      let data;
+      try { data = JSON.parse(raw); } catch { throw new Error("Respons backend bukan JSON: " + raw.slice(0,500)); }
+      if (!response.ok) throw new Error(data.error || ("HTTP " + response.status));
+      const answer = typeof data === "string" ? data : JSON.stringify(data, null, 2);
+      $("result").textContent = answer;
+      const doc = {
+        agent: selectedAgent,
+        prompt,
+        result: answer,
+        status: "draft",
+        createdBy: currentUser.uid,
+        createdByEmail: currentUser.email || "",
+        createdAt: serverTimestamp()
+      };
+      await addDoc(collection(db,"aiDirectorDrafts"),doc);
+      setStatus("sendStatus","Selesai. Hasil berhasil disimpan sebagai draft di Firestore.","ok");
+      await loadDrafts();
+    } catch (e) {
+      $("result").textContent = "Permintaan gagal.\n\n" + (e.message || e);
+      setStatus("sendStatus","Gagal: " + (e.message || e),"err");
+    } finally { $("sendBtn").disabled = false; }
+  });
+
+  async function loadDrafts() {
+    try {
+      const q = query(collection(db,"aiDirectorDrafts"), orderBy("createdAt","desc"), limit(20));
+      const snap = await getDocs(q);
+      const root = $("drafts"); root.innerHTML = "";
+      if (snap.empty) { root.innerHTML = '<div class="notice">Belum ada draft tersimpan.</div>'; return; }
+      snap.forEach(item => {
+        const d = item.data();
+        const card = document.createElement("div"); card.className = "draft";
+        const head = document.createElement("div"); head.className = "drafthead";
+        const left = document.createElement("span"); left.textContent = (d.agent || "Agen") + " · " + (d.status || "draft");
+        const right = document.createElement("span");
+        right.textContent = d.createdAt?.toDate ? d.createdAt.toDate().toLocaleString("id-ID") : "Waktu tidak tersedia";
+        head.append(left,right);
+        const prompt = document.createElement("div"); prompt.style.marginTop = "8px"; prompt.textContent = "Instruksi: " + safeText(d.prompt);
+        const pre = document.createElement("pre"); pre.textContent = safeText(d.result);
+        card.append(head,prompt,pre); root.appendChild(card);
+      });
+    } catch (e) {
+      $("drafts").innerHTML = "";
+      const note = document.createElement("div"); note.className = "notice";
+      note.textContent = "Tidak dapat memuat draft: " + (e.message || e) + ". Periksa Firestore Rules dan indeks jika diminta.";
+      $("drafts").appendChild(note);
+    }
   }
-  else{$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');}
-});
-$('logoutBtn').addEventListener('click',()=>signOut(auth));
-$('sendBtn').addEventListener('click',async()=>{
-  const base=$('apiBase').value.trim().replace(/\/$/,''), prompt=$('prompt').value.trim();
-  if(!base){$('taskMsg').textContent='Backend belum di-deploy atau URL belum diisi.';return;}
-  if(!prompt){$('taskMsg').textContent='Isi instruksi terlebih dahulu.';return;}
-  $('sendBtn').disabled=true;$('taskMsg').textContent='Mengirim tugas...';
-  try{const token=await auth.currentUser.getIdToken(true);const r=await fetch(base+'/dispatch',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({agent:$('agent').value,prompt})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Permintaan gagal');$('taskMsg').textContent='Draft dibuat dan menunggu persetujuan. ID: '+data.draftId;}
-  catch(e){$('taskMsg').textContent='Gagal: '+e.message;}finally{$('sendBtn').disabled=false;}
-});
 </script>
-</body></html>
+</body>
+</html>
